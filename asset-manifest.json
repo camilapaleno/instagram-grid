@@ -1,0 +1,14 @@
+{
+  "files": {
+    "main.css": "/instagram-grid/static/css/main.4092e07f.css",
+    "main.js": "/instagram-grid/static/js/main.0bff1e24.js",
+    "static/js/453.d8c175f9.chunk.js": "/instagram-grid/static/js/453.d8c175f9.chunk.js",
+    "index.html": "/instagram-grid/index.html",
+    "main.0bff1e24.js.map": "/instagram-grid/static/js/main.0bff1e24.js.map",
+    "453.d8c175f9.chunk.js.map": "/instagram-grid/static/js/453.d8c175f9.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.4092e07f.css",
+    "static/js/main.0bff1e24.js"
+  ]
+}
