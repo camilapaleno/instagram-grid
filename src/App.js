@@ -1,23 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import InstagramGrid from './InstagramGrid';
+import React, { useState, useEffect } from 'react';
 
 function App() {
+  const [darkMode, setDarkMode] = useState(() => {
+    const savedDarkMode = localStorage.getItem('instagram-grid-darkmode');
+    return savedDarkMode === 'true';
+  });
+
+  useEffect(() => {
+    const handleStorageChange = () => {
+      const savedDarkMode = localStorage.getItem('instagram-grid-darkmode');
+      setDarkMode(savedDarkMode === 'true');
+    };
+    
+    window.addEventListener('storage', handleStorageChange);
+    const interval = setInterval(handleStorageChange, 100);
+    
+    return () => {
+      window.removeEventListener('storage', handleStorageChange);
+      clearInterval(interval);
+    };
+  }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className={`App min-h-screen ${darkMode ? 'bg-black' : 'bg-gray-50'}`}>
+      <InstagramGrid />
     </div>
   );
 }
